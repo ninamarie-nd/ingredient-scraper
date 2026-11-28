@@ -11570,7 +11570,8 @@
     "grass-fed tallow": {
       "c": [],
       "l": true,
-      "n": "Low-tox botanical/nutrient/emollient/salt (round 2 rulings 2026-11-01)"
+      "n": "Low-tox botanical/nutrient/emollient/salt (round 2 rulings 2026-11-01). Puberty safe; not eczema safe (user ruling 2026-11-28).",
+      "ez": false
     },
     "polyglyceryl-3 rice branate": {
       "c": [],
@@ -14228,6 +14229,11 @@
       ],
       "l": false,
       "n": "Reproductive toxicity, not endocrine: RAC 2025 recommends Repr. 1B (H360D); June 2026 HSE report agrees; EU enactment not verified. Enacted entry is Eye Irrit. 2 only. No endocrine mechanism found. User ruling 2026-11-11: category 7."
+    },
+    "vanilla absolute": {
+      "c": [],
+      "l": true,
+      "n": "Essential oil: treated as an essential oil (user ruling 2026-11-28). Low-tox; naturally occurring fragrance components are a soft flag."
     }
   },
   "aliases": {
@@ -14772,6 +14778,8 @@
     "cinnamaldeído hexil": "hexyl cinnamal",
     "salicilato de benzilo": "benzyl salicylate",
     "c.i.19140 (amarelo 5)": "ci 19140",
-    "hidroxietil acrilato / copolímero de sódio acryloyldimetil tauring": "hydroxyethyl acrylate/sodium acryloyldimethyl taurate copolymer"
+    "hidroxietil acrilato / copolímero de sódio acryloyldimetil tauring": "hydroxyethyl acrylate/sodium acryloyldimethyl taurate copolymer",
+    "unrefined beeswax": "beeswax",
+    "organic tallow from grass-fed cows": "grass-fed tallow"
   }
 }
