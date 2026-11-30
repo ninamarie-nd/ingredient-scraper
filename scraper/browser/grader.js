@@ -47,7 +47,7 @@
       [/\bparaben\b/i, [2, 4], 'paraben'],
       [/sulfate$/i, [1, 4, 5], 'sulfate'],
       [/^sodium c14-16 olefin sulfonate$/i, [4], 'sodium C14-16 olefin sulfonate'],
-      [/phthalate/i, [2], 'phthalate'],
+      [/phthalate(?![\s-]*free)/i, [2], 'phthalate'],
       [/\bbenzophenone\b/i, [2], 'benzophenone'],
       [/^propylene glycol$|^butylene glycol$|^hexylene glycol$|^ethylene glycol$|^dipropylene glycol$/i, [1, 2], '-glycol'],
       [/monium chloride$|^behenalkonium|^stearalkonium|^cetrimonium|^cetyl pyridinium|^guar hydroxypropyltrimonium|hydroxypropyltrimonium chloride$|dicetyldimonium chloride$|^behentrimonium chloride/i, [2], '-nium quat'],
@@ -328,6 +328,7 @@
         if (isOralCare(productType) && FLUORIDE_RE.test(ing)) { flagged.push([ing, [9]]); minTiers.push('Avoid (High)'); seen.add(low); continue; }
         if (/^[^\p{L}\p{M}]*$/u.test(low)) continue;
         if (/^(aqua|water|eau)\)?(\s*[\/(]\s*(aqua|water|eau)\s*\)?)*$/.test(low)) continue;
+        if (/^\*\s*phthalate[\s-]*free/.test(low)) continue; // asterisked footnote on the label, not an ingredient
 
         if (FRAG_RE.test(low) && BLEND_RE.test(low)) { natural.push([ing, [4, 8]]); continue; }
         var fragWord = /\b(fragrance|parfum|perfume|aroma|flavou?r|flavoring)\b(?![\s-]*free)/.test(low) && !BLEND_RE.test(low);

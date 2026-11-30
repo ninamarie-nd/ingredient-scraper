@@ -62,7 +62,7 @@ PATTERN_WATCH = [
     (re.compile(r'\bparaben\b', re.I), [2,4], 'paraben'),
     (re.compile(r'sulfate$', re.I), [1,4,5], 'sulfate'),
     (re.compile(r'^sodium c14-16 olefin sulfonate$', re.I), [4], 'sodium C14-16 olefin sulfonate'),
-    (re.compile(r'phthalate', re.I), [2], 'phthalate'),
+    (re.compile(r'phthalate(?![\s-]*free)', re.I), [2], 'phthalate'),
     (re.compile(r'\bbenzophenone\b', re.I), [2], 'benzophenone'),
     (re.compile(r'^propylene glycol$|^butylene glycol$|^hexylene glycol$|^ethylene glycol$|^dipropylene glycol$', re.I), [1,2], '-glycol'),
     (re.compile(r'monium chloride$|^behenalkonium|^stearalkonium|^cetrimonium|^cetyl pyridinium|^guar hydroxypropyltrimonium|hydroxypropyltrimonium chloride$|dicetyldimonium chloride$|^behentrimonium chloride', re.I), [2], '-nium quat'),
@@ -350,6 +350,7 @@ def grade(product_name, product_type, verbatim, disclosed_fragrance=False):
             flagged.append((ing, [9])); min_tiers.append('Avoid (High)'); seen.add(low); continue  # user ruling 2026-11-07: fluoride in oral care is Avoid (High)
         if re.fullmatch(r'[\d\W_]*', low): continue  # bare numbers and symbols are not ingredients
         if re.match(r'^(aqua|water|eau)\)?(\s*[/(]\s*(aqua|water|eau)\s*\)?)*$', low): continue  # User decision: water is exempt
+        if re.match(r'^\*\s*phthalate[\s-]*free', low): continue  # asterisked footnote on the label, not an ingredient
         # Rule 7 (GRADING_MASTER): names containing fragrance/parfum/perfume/aroma/flavor are full flags.
         # The skip rules below must not swallow them (e.g. 'Organic Fragrance Oil', 'fruit flavor extract').
         # The essential-oil-blend soft case stays exempt.
